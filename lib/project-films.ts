@@ -47,23 +47,23 @@ export const productFilms: ProductFilm[] = [
   {
     "slug": "nura",
     "name": "Nura",
-    "duration": 46,
-    "src": "/cinematic/films/nura-46-v3.mp4",
-    "poster": "/cinematic/films/nura-v3-poster.webp",
+    "duration": 38.5,
+    "src": "/cinematic/films/nura-39-v4.mp4",
+    "poster": "/cinematic/films/nura-v4-poster.webp",
     "mark": "/cinematic/films/nura-mark.svg",
-    "captions": "/cinematic/films/nura-v3.vtt",
-    "summary": "Apple Watch analytics in context: daily summaries, longer-term trends, workouts, sleep and recovery.",
+    "captions": "/cinematic/films/nura-v4.vtt",
+    "summary": "Apple Watch scores that show their reasons: every weight published, zones linked to the workouts behind them, and each morning compared with your own last 28 nights.",
     "appUrl": "https://nura-v1r4v.vercel.app",
     "projectHref": null,
     "transcript": [
-      "Nura brings your Apple Watch data into one view.",
-      "Start with today's summary, and see what contributes to your health score.",
-      "Then take a longer view. A selected-period score summarizes the dates you choose.",
-      "Daily bars and a twenty-eight-day line keep the two views distinct.",
-      "Open a workout. Follow its heart-rate trace, and see time in each zone.",
-      "Use the calendar to return to a day, with the weeks that led up to it.",
-      "Sleep and recovery add context. The scores are estimates, with their inputs shown.",
-      "Nura. Health data, made understandable."
+      "Your watch measures everything.",
+      "But a score with no reasons is just a number.",
+      "Nura explains.",
+      "Every number comes with its reasons.",
+      "Pick a zone, and see the sessions behind it.",
+      "No black box. Every weight is published.",
+      "Each morning is measured against your own last twenty-eight nights.",
+      "Nura. Request an invite."
     ]
   }
 ]
