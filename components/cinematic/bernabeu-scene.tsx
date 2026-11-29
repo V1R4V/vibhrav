@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react"
 import Image from "next/image"
 import { usePortfolioMotion } from "./portfolio-frame"
+import { overBudget, sceneFrameInterval } from "@/lib/scene-budget"
 
 /** An original architectural study of the renovated Bernabéu, not a surveyed model. */
 export function BernabeuScene() {
@@ -125,11 +126,17 @@ export function BernabeuScene() {
         const leave = () => { pointerX = 0; pointerY = 0 }
         element.addEventListener("pointermove", move, { passive: true })
         element.addEventListener("pointerleave", leave)
+        const frameInterval = sceneFrameInterval()
+        let lastDraw = 0
         const draw = (time: number) => {
           frame = 0
           if (dead || !visible || document.hidden) return
-          stadium.rotation.y += (-.3 + Math.sin(time * .00012) * .14 + pointerX * .35 - stadium.rotation.y) * .035
-          stadium.rotation.x += (pointerY * .1 - stadium.rotation.x) * .035
+          if (overBudget(time, lastDraw, frameInterval)) { frame = requestAnimationFrame(draw); return }
+          // Easing is per 60 fps frame; scale it so a 30 fps budget turns at the same speed.
+          const ease = 1 - Math.pow(1 - .035, lastDraw ? Math.min(time - lastDraw, 100) / (1000 / 60) : 1)
+          lastDraw = time
+          stadium.rotation.y += (-.3 + Math.sin(time * .00012) * .14 + pointerX * .35 - stadium.rotation.y) * ease
+          stadium.rotation.x += (pointerY * .1 - stadium.rotation.x) * ease
           renderer.render(scene, camera)
           frame = requestAnimationFrame(draw)
         }
@@ -144,6 +151,8 @@ export function BernabeuScene() {
           ;[silver,rim,navy,glass,green,baseMaterial,lineMaterial].forEach(material => material.dispose())
           environment.dispose(); scene.clear(); renderer.dispose(); renderer.domElement.remove()
         }
+        await renderer.compileAsync(scene, camera)
+        if (dead) return
         setState("ready")
         synchronize()
       } catch { if (!dead) setState("fallback") }

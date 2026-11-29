@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react"
 import Image from "next/image"
 import type * as Three from "three"
+import { overBudget, sceneFrameInterval, whenIdle } from "@/lib/scene-budget"
 
 type SceneState = "loading" | "ready" | "fallback"
 type SceneControls = { setPaused: (paused: boolean) => void }
@@ -152,6 +153,7 @@ export function GoldSculpture({ paused }: { paused: boolean }) {
         let disposed = false
         let inView = true
         let firstFrame = true
+        const frameInterval = sceneFrameInterval()
         let lastTime = 0
         let elapsed = 0
         let width = 1
@@ -183,6 +185,7 @@ export function GoldSculpture({ paused }: { paused: boolean }) {
         function render(time: number) {
           frame = 0
           if (!canRender() || !renderer) return
+          if (overBudget(time, lastTime, frameInterval)) { frame = requestAnimationFrame(render); return }
           const delta = lastTime ? Math.min((time - lastTime) / 1000, 0.05) : 0
           lastTime = time
 
@@ -378,6 +381,10 @@ export function GoldSculpture({ paused }: { paused: boolean }) {
           hero.addEventListener("pointerleave", resetPointer)
           hero.addEventListener("pointerup", resetPointer)
           hero.addEventListener("pointercancel", resetPointer)
+          // Compile the physical materials off the main thread where the GPU allows,
+          // so the first frame does not freeze the page. The static image covers until then.
+          await renderer.compileAsync(scene, camera)
+          if (disposed || cancelled) return
           resize()
         } catch {
           disposeScene()
@@ -388,9 +395,11 @@ export function GoldSculpture({ paused }: { paused: boolean }) {
       }
     }
 
-    void initialize()
+    // Build the scene once the page is idle; the static image holds the frame until then.
+    const cancelIdle = whenIdle(() => void initialize())
     return () => {
       cancelled = true
+      cancelIdle()
       disposeScene()
     }
   }, [reducedMotion])

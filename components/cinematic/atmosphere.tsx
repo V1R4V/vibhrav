@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react"
 import type * as Three from "three"
+import { overBudget, sceneFrameInterval } from "@/lib/scene-budget"
 import "./atmosphere.css"
 
 type AtmosphereProps = {
@@ -107,6 +108,7 @@ export function Atmosphere({ variant, paused = false, className = "" }: Atmosphe
     let failed = false
     let frame = 0
     let previousTime = 0
+    const frameInterval = sceneFrameInterval()
     let renderer: Three.WebGLRenderer | undefined
     let geometry: Three.PlaneGeometry | undefined
     let material: Three.ShaderMaterial | undefined
@@ -118,6 +120,7 @@ export function Atmosphere({ variant, paused = false, className = "" }: Atmosphe
     const render = (now: number) => {
       frame = 0
       if (!renderer || !scene || !camera || !material || !canAnimate()) return
+      if (overBudget(now, previousTime, frameInterval)) { frame = requestAnimationFrame(render); return }
       const delta = previousTime ? Math.min((now - previousTime) / 1000, .05) : 0
       previousTime = now
       material.uniforms.uTime.value += delta
@@ -178,6 +181,8 @@ export function Atmosphere({ variant, paused = false, className = "" }: Atmosphe
           },
         })
         scene.add(new THREE.Mesh(geometry, material))
+        await renderer.compileAsync(scene, camera)
+        if (dead) return
         element.appendChild(renderer.domElement)
         resize()
         if (!dead) setState("ready")
