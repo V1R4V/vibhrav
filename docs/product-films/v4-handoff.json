@@ -1,0 +1,79 @@
+{
+  "films": [
+    {
+      "product": "Vyaya",
+      "video": "public/cinematic/films/vyaya-60-v4.mp4",
+      "poster": "public/cinematic/films/vyaya-v4-poster.webp",
+      "captions": "public/cinematic/films/vyaya-v4.vtt",
+      "duration_s": 60.0,
+      "resolution": "1920x1080",
+      "summary": "A 60-second launch film for Vyaya that shows quick logging, the assistant that drafts entries from a message or screenshot, and the visualizations (Sankey, 3D category columns, monthly and day-of-week charts), all recorded from the real app on sample data.",
+      "transcript": [
+        "Four seventy-five. Eighteen eighty-four. Thirty-seven thirty-six.",
+        "By the end of the month, it’s all just… gone.",
+        "Meet Vyaya.",
+        "Logging a purchase takes seconds. Your regulars are one tap away.",
+        "Or skip the typing. Tell the assistant what you bought, drop in a screenshot, and it drafts every entry for you to approve.",
+        "Then watch your money come to life.",
+        "Follow every dollar, from where it came in, to where it went.",
+        "Break it down by category. In three dimensions.",
+        "Month by month. Day by day.",
+        "Six months of spending, read in a single glance.",
+        "Vyaya. Know where your money goes."
+      ],
+      "voice": {
+        "engine": "Kokoro-82M v1.0 (kokoro-onnx, offline)",
+        "voice_id": "af_heart",
+        "license": "Apache-2.0"
+      },
+      "music": {
+        "source": "Original 120 BPM score sequenced from the Sonic Pi sample library (github.com/sonic-pi-net/sonic-pi, etc/samples)",
+        "license": "CC0 1.0 (public domain)"
+      },
+      "sound_effects": {
+        "source": "Sonic Pi sample library (whooshes, impacts, ticks)",
+        "license": "CC0 1.0 (public domain)"
+      },
+      "fonts": "Inter, Instrument Serif, Plus Jakarta Sans (SIL OFL 1.1)",
+      "data": "All on-screen figures are synthetic sample data.",
+      "pronunciation": "\"Vyaya\" is synthesized from phonemes /vjˈɑːjə/ (\"Vya-ya\"), not from spelling."
+    },
+    {
+      "product": "StudyFlow",
+      "video": "public/cinematic/films/studyflow-60-v4.mp4",
+      "poster": "public/cinematic/films/studyflow-v4-poster.webp",
+      "captions": "public/cinematic/films/studyflow-v4.vtt",
+      "duration_s": 60.0,
+      "resolution": "1920x1080",
+      "summary": "A 60-second launch film for StudyFlow that walks the loop of planning the week, focusing with the smart timer, saving a session that moves the weekly goal, and reviewing trends and streaks, all recorded from the real app on sample data.",
+      "transcript": [
+        "You planned six hours today.",
+        "How many did you actually study?",
+        "Timers in one app. Plans in another. Progress… nowhere.",
+        "This is StudyFlow.",
+        "Plan your week, subject by subject, with a goal for each one.",
+        "When it’s time to focus, start the smart timer. Pomodoro, countdown, or stopwatch.",
+        "Save the session with a focus rating, and every minute moves your goal.",
+        "Then see the whole picture.",
+        "Weekly trends. Streaks. When you focus best, and where your hours really go.",
+        "Plan. Focus. Review. Repeat.",
+        "StudyFlow. Deep work, measured."
+      ],
+      "voice": {
+        "engine": "Kokoro-82M v1.0 (kokoro-onnx, offline)",
+        "voice_id": "af_bella",
+        "license": "Apache-2.0"
+      },
+      "music": {
+        "source": "Original 120 BPM score sequenced from the Sonic Pi sample library (github.com/sonic-pi-net/sonic-pi, etc/samples)",
+        "license": "CC0 1.0 (public domain)"
+      },
+      "sound_effects": {
+        "source": "Sonic Pi sample library (whooshes, impacts, ticks)",
+        "license": "CC0 1.0 (public domain)"
+      },
+      "fonts": "Inter, Instrument Serif, Plus Jakarta Sans (SIL OFL 1.1)",
+      "data": "All on-screen figures are synthetic sample data."
+    }
+  ]
+}
