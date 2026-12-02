@@ -2,7 +2,7 @@
   "films": [
     {
       "product": "Vyaya",
-      "video": "public/cinematic/films/vyaya-60-v4.mp4",
+      "video": "public/cinematic/films/vyaya-60-v5.mp4",
       "poster": "public/cinematic/films/vyaya-v4-poster.webp",
       "captions": "public/cinematic/films/vyaya-v4.vtt",
       "duration_s": 60.0,
@@ -40,7 +40,7 @@
     },
     {
       "product": "StudyFlow",
-      "video": "public/cinematic/films/studyflow-60-v4.mp4",
+      "video": "public/cinematic/films/studyflow-60-v5.mp4",
       "poster": "public/cinematic/films/studyflow-v4-poster.webp",
       "captions": "public/cinematic/films/studyflow-v4.vtt",
       "duration_s": 60.0,
@@ -75,5 +75,10 @@
       "fonts": "Inter, Instrument Serif, Plus Jakarta Sans (SIL OFL 1.1)",
       "data": "All on-screen figures are synthetic sample data."
     }
-  ]
+  ],
+  "encode": {
+    "files": "*-v5.mp4 are the v4 cuts re-encoded for Apple devices",
+    "video": "H.264 High profile, level 4.1, 4 reference frames, yuv420p, 1920x1080, CRF 20 capped at 2.8 Mbps (Nura CRF 17 from its v4 web encode), faststart",
+    "why": "The v4 encodes used 5 reference frames, which forces level 5.0 at 1080p; iPhone and iPad decoders can refuse that, leaving the player stuck on \"Loading film…\"."
+  }
 }
