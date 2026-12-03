@@ -1,5 +1,5 @@
 export type ProductFilm = {
-  slug: string; name: string; duration: number; src: string; poster: string; mark: string; captions: string; summary: string; appUrl: string | null; projectHref: string | null; transcript: string[]
+  slug: string; name: string; duration: number; youtubeId: string; poster: string; mark: string; summary: string; appUrl: string | null; projectHref: string | null; transcript: string[]
 }
 
 export const productFilms: ProductFilm[] = [
@@ -7,10 +7,9 @@ export const productFilms: ProductFilm[] = [
     "slug": "vyaya",
     "name": "Vyaya",
     "duration": 60,
-    "src": "/cinematic/films/vyaya-60-v4.mp4",
+    "youtubeId": "xRpIJcIBETU",
     "poster": "/cinematic/films/vyaya-v4-poster.webp",
     "mark": "/cinematic/films/vyaya-mark.svg",
-    "captions": "/cinematic/films/vyaya-v4.vtt",
     "summary": "Log a purchase in seconds, let the assistant draft entries from a message or screenshot, and follow every dollar through charts, down to 3D columns.",
     "appUrl": null,
     "projectHref": "/projects/vyaya",
@@ -32,10 +31,9 @@ export const productFilms: ProductFilm[] = [
     "slug": "studyflow",
     "name": "StudyFlow",
     "duration": 60,
-    "src": "/cinematic/films/studyflow-60-v4.mp4",
+    "youtubeId": "16iF8BL0QTg",
     "poster": "/cinematic/films/studyflow-v4-poster.webp",
     "mark": "/cinematic/films/studyflow-mark.svg",
-    "captions": "/cinematic/films/studyflow-v4.vtt",
     "summary": "Plan the week, focus with the smart timer, save sessions that move your goals, and see where your hours really go.",
     "appUrl": "https://studyflow-v1r4v.vercel.app/",
     "projectHref": "/projects/studyflow",
@@ -57,10 +55,9 @@ export const productFilms: ProductFilm[] = [
     "slug": "nura",
     "name": "Nura",
     "duration": 38.5,
-    "src": "/cinematic/films/nura-39-v4.mp4",
+    "youtubeId": "ZkpdMELDAdQ",
     "poster": "/cinematic/films/nura-v4-poster.webp",
     "mark": "/cinematic/films/nura-mark.svg",
-    "captions": "/cinematic/films/nura-v4.vtt",
     "summary": "Apple Watch scores that show their reasons: every weight published, zones linked to the workouts behind them, and each morning compared with your own last 28 nights.",
     "appUrl": "https://nura-v1r4v.vercel.app",
     "projectHref": null,
@@ -76,6 +73,13 @@ export const productFilms: ProductFilm[] = [
     ]
   }
 ]
+
+/** Privacy-enhanced embed: no YouTube cookies until the viewer presses play. */
+export function filmEmbedUrl(film: ProductFilm, autoplay: boolean) {
+  const query = new URLSearchParams({ rel: "0", modestbranding: "1", playsinline: "1", cc_lang_pref: "en", ...(autoplay ? { autoplay: "1" } : {}) })
+  return `https://www.youtube-nocookie.com/embed/${film.youtubeId}?${query}`
+}
+export const filmWatchUrl = (film: ProductFilm) => `https://youtu.be/${film.youtubeId}`
 
 export const getProductFilm = (slug: string) => productFilms.find(film => film.slug === slug)
 export function filmLength(seconds: number) {

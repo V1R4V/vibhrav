@@ -129,10 +129,9 @@ for (const project of projects) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
     const film = getProductFilm(project.slug)
     if (film) {
-      const video = page.locator(".project-image-stage video")
-      await expect(video).toBeVisible()
-      await expect(video.locator("source")).toHaveAttribute("src", film.src)
-      await expect(video).toHaveAttribute("poster", film.poster)
+      const player = page.locator(".project-image-stage [data-film-player]")
+      await expect(player).toBeVisible()
+      await expect(player.getByRole("button", { name: new RegExp(`Watch ${film.name} film`) })).toBeVisible()
       expect((await page.request.get(film.poster)).status()).toBe(200)
     } else {
       const image = page.locator(".project-main-image img")

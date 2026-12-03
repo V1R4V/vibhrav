@@ -3,56 +3,28 @@
 import Image from "next/image"
 import Link from "next/link"
 import * as Dialog from "@radix-ui/react-dialog"
-import { useCallback, useEffect, useRef, useState } from "react"
+import { useState } from "react"
 import { ArrowUpRight, Play, X } from "lucide-react"
-import { productFilms, filmLength } from "@/lib/project-films"
+import { productFilms, filmLength, filmEmbedUrl } from "@/lib/project-films"
 import type { ProductFilm } from "@/lib/project-films"
 import "./project-film.css"
 
 export function FilmPlayer({ film, autoStart = false }: { film: ProductFilm; autoStart?: boolean }) {
-  const video = useRef<HTMLVideoElement>(null)
-  const [started, setStarted] = useState(false)
-  const [loading, setLoading] = useState(false)
-  const [failed, setFailed] = useState(false)
-  const play = useCallback(async () => {
-    const node = video.current
-    if (!node) return
-    setStarted(true)
-    setLoading(true)
-    setFailed(false)
-    try {
-      await node.play()
-      node.focus({ preventScroll: true })
-    } catch {
-      setStarted(false)
-      setLoading(false)
-    }
-  }, [])
-
-  useEffect(() => {
-    const node = video.current
-    if (autoStart) void play()
-    return () => { node?.pause() }
-  }, [autoStart, play])
-
+  // The YouTube player loads only when the viewer asks for the film; until then the
+  // poster stands in, so the page carries no third-party weight.
+  const [started, setStarted] = useState(autoStart)
   return (
-    <div className="film-player" data-film-player={film.slug} data-started={started} aria-busy={loading}>
-      <video ref={video} controls preload="none" playsInline poster={film.poster} tabIndex={0}
-        aria-label={`${film.name} product film`}
-        onPlaying={() => { setStarted(true); setLoading(false) }}
-        onLoadedData={() => setLoading(false)}
-        onError={() => { setLoading(false); setFailed(true) }}>
-        <source src={film.src} type="video/mp4" />
-        <track kind="captions" src={film.captions} srcLang="en" label="English" />
-        Your browser cannot play this film. <a href={film.src}>Download the MP4</a>.
-      </video>
-      <button className="film-start" type="button" onClick={() => void play()} tabIndex={started ? -1 : 0}
-        aria-hidden={started} aria-label={`Watch ${film.name} film, ${filmLength(film.duration)}`}>
-        <span className="film-start-control"><Play size={23} fill="currentColor" aria-hidden /><span>Watch film <span className="film-start-time">{filmLength(film.duration)}</span></span></span>
-      </button>
-      {loading && <span className="film-loading" role="status">Loading film…</span>}
-      {failed && <p className="film-error" role="alert">The film could not load. <a href={film.src}>Download the MP4</a>.</p>}
-      <noscript><style>{`.film-start { display: none !important; }`}</style></noscript>
+    <div className="film-player" data-film-player={film.slug} data-started={started}>
+      {started
+        ? <iframe src={filmEmbedUrl(film, true)} title={`${film.name} product film`} loading="eager"
+            allow="autoplay; encrypted-media; picture-in-picture; fullscreen; web-share" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />
+        : <>
+            <Image className="film-poster" src={film.poster} alt="" fill sizes="(max-width: 767px) 94vw, 80vw" />
+            <button className="film-start" type="button" onClick={() => setStarted(true)} aria-label={`Watch ${film.name} film, ${filmLength(film.duration)}`}>
+              <span className="film-start-control"><Play size={23} fill="currentColor" aria-hidden /><span>Watch film <span className="film-start-time">{filmLength(film.duration)}</span></span></span>
+            </button>
+            <noscript><iframe src={filmEmbedUrl(film, false)} title={`${film.name} product film`} allow="encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" /><style>{`.film-start { display: none !important; }`}</style></noscript>
+          </>}
     </div>
   )
 }

@@ -1,17 +1,16 @@
 import { test, expect } from "@playwright/test"
 
 test("a project film loads only when the viewer asks to watch", async ({ page }) => {
-  const movieRequests: string[] = []
-  page.on("request", request => { if (request.url().endsWith(".mp4")) movieRequests.push(request.url()) })
+  const youtubeRequests: string[] = []
+  page.on("request", request => { if (/youtube/.test(request.url())) youtubeRequests.push(request.url()) })
   await page.goto("/projects/vyaya")
   const play = page.getByRole("button", { name: /Watch Vyaya film/ }).first()
   await expect(play).toBeVisible()
-  expect(movieRequests).toEqual([])
+  expect(youtubeRequests).toEqual([])
   await play.click()
-  const video = page.locator('[data-film-player="vyaya"] video')
-  await expect.poll(() => video.evaluate((element: HTMLVideoElement) => element.currentTime), { timeout: 15000 }).toBeGreaterThan(0)
-  expect(movieRequests.length).toBeGreaterThan(0)
-  await expect(video).toBeFocused()
+  const embed = page.locator('[data-film-player="vyaya"] iframe')
+  await expect(embed).toHaveAttribute("src", /youtube-nocookie\.com\/embed\/xRpIJcIBETU\?.*autoplay=1/)
+  await expect(embed).toHaveAttribute("allow", /autoplay/)
 })
 
 test("a shelf film closes with Escape and returns focus without losing the page", async ({ page }) => {
@@ -29,11 +28,10 @@ test("a shelf film closes with Escape and returns focus without losing the page"
   expect(Math.abs(await page.evaluate(() => scrollY) - scrollBefore)).toBeLessThan(2)
 })
 
-test("Nura has a direct film page with captions and the verified public app link", async ({ page }) => {
+test("Nura has a direct film page with its YouTube film and the verified public app link", async ({ page }) => {
   await page.goto("/films/nura")
   await expect(page.getByRole("heading", { level: 1, name: "Nura" })).toBeVisible()
-  const player = page.locator('[data-film-player="nura"]')
-  await expect(player.locator('track[kind="captions"]')).toHaveAttribute("src", /nura.*\.vtt$/)
+  await expect(page.getByRole("link", { name: "Watch on YouTube" })).toHaveAttribute("href", "https://youtu.be/ZkpdMELDAdQ")
   await expect(page.getByRole("link", { name: "Try Nura" }).first()).toHaveAttribute("href", "https://nura-v1r4v.vercel.app")
 })
 
@@ -41,8 +39,8 @@ test("films remain playable without JavaScript", async ({ browser, baseURL }) =>
   const context = await browser.newContext({ javaScriptEnabled: false })
   const page = await context.newPage()
   await page.goto(`${baseURL}/films/nura`)
-  await expect(page.locator('[data-film-player="nura"] video')).toBeVisible()
-  await expect(page.locator('[data-film-player="nura"] video')).toHaveAttribute("controls", "")
+  await expect(page.locator('[data-film-player="nura"] iframe')).toBeVisible()
+  await expect(page.locator('[data-film-player="nura"] iframe')).toHaveAttribute("src", /youtube-nocookie\.com\/embed\/ZkpdMELDAdQ/)
   await expect(page.locator('[data-film-player="nura"] .film-start')).not.toBeVisible()
   await context.close()
 })

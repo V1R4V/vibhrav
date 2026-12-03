@@ -67,10 +67,9 @@ for (const slug of slugs) {
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible()
     const film = getProductFilm(slug)
     if (film) {
-      const video = page.locator(".project-image-stage video")
-      await expect(video).toBeVisible()
-      await expect(video.locator("source")).toHaveAttribute("src", film.src)
-      await expect(video).toHaveAttribute("poster", film.poster)
+      const player = page.locator(".project-image-stage [data-film-player]")
+      await expect(player).toBeVisible()
+      await expect(player.getByRole("button", { name: new RegExp(`Watch ${film.name} film`) })).toBeVisible()
       expect((await page.request.get(film.poster)).status()).toBe(200)
     } else {
       const image = page.locator(".project-main-image img")
