@@ -3,6 +3,7 @@ import localFont from "next/font/local"
 import "./globals.css"
 import { profile } from "@/lib/portfolio-data"
 import { SpeedInsights } from "@vercel/speed-insights/next"
+import Script from "next/script"
 
 // Body / UI — clean technical grotesque.
 const spaceGrotesk = localFont({
@@ -90,6 +91,7 @@ export default function RootLayout({
         />
         {children}
         <SpeedInsights />
+        <Script src="/site-analytics.js" strategy="afterInteractive" />
       </body>
     </html>
   )
