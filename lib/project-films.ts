@@ -35,7 +35,7 @@ export const productFilms: ProductFilm[] = [
     "poster": "/cinematic/films/studyflow-v4-poster.webp",
     "mark": "/cinematic/films/studyflow-mark.svg",
     "summary": "Plan the week, focus with the smart timer, save sessions that move your goals, and see where your hours really go.",
-    "appUrl": "https://studyflow-v1r4v.vercel.app/",
+    "appUrl": "https://studyflow.vibhrav.com/",
     "projectHref": "/projects/studyflow",
     "transcript": [
       "You planned six hours today.",
@@ -59,7 +59,7 @@ export const productFilms: ProductFilm[] = [
     "poster": "/cinematic/films/nura-v4-poster.webp",
     "mark": "/cinematic/films/nura-mark.svg",
     "summary": "Apple Watch scores that show their reasons: every weight published, zones linked to the workouts behind them, and each morning compared with your own last 28 nights.",
-    "appUrl": "https://nura-v1r4v.vercel.app",
+    "appUrl": "https://nura.vibhrav.com",
     "projectHref": null,
     "transcript": [
       "Your watch measures everything.",
