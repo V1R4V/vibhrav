@@ -6,7 +6,7 @@ import { ContactForm } from "@/components/cinematic/contact-form"
 import "./cinematic.css"
 
 export const metadata: Metadata = {
-  title: "Vibhrav Jha — Software engineer",
+  title: { absolute: "Vibhrav Jha" },
   description: "Software engineering across AI, web and systems. Selected work and experience by Vibhrav Jha.",
   robots: { index: false, follow: false },
   other: {
