@@ -4,7 +4,7 @@
 
 StudyFlow brings subjects, weekly goals, scheduling, a study timer, session history, and analytics into one connected app. Use it for coursework, DSA, interview preparation, personal projects, or any work you want to make time for.
 
-[Open StudyFlow](https://studyflow-v1r4v.vercel.app/)
+[Open StudyFlow](https://studyflow.vibhrav.com/)
 
 ![StudyFlow dashboard with a study timer, weekly trend, daily schedule, and goal progress](assets/screenshots/dashboard.png)
 

@@ -32,7 +32,7 @@ test("Nura has a direct film page with its YouTube film and the verified public 
   await page.goto("/films/nura")
   await expect(page.getByRole("heading", { level: 1, name: "Nura" })).toBeVisible()
   await expect(page.getByRole("link", { name: "Watch on YouTube" })).toHaveAttribute("href", "https://youtu.be/ZkpdMELDAdQ")
-  await expect(page.getByRole("link", { name: "Try Nura" }).first()).toHaveAttribute("href", "https://nura-v1r4v.vercel.app")
+  await expect(page.getByRole("link", { name: "Try Nura" }).first()).toHaveAttribute("href", "https://nura.vibhrav.com")
 })
 
 test("films remain playable without JavaScript", async ({ browser, baseURL }) => {

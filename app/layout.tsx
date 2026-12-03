@@ -32,7 +32,7 @@ const jetbrainsMono = localFont({
 })
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://vibhrav.vercel.app"),
+  metadataBase: new URL("https://vibhrav.com"),
   title: { default: "Vibhrav Jha — Software engineer", template: "%s · Vibhrav Jha" },
   description: "Software engineering across AI, web and systems. Selected projects, experience and leadership by Vibhrav Jha.",
   icons: {

@@ -8,6 +8,17 @@ try {
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   devIndicators: false,
+  // The old Vercel address moves to the custom domain. Preview deployments use other hosts and are untouched.
+  async redirects() {
+    return [
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'vibhrav\\.vercel\\.app' }],
+        destination: 'https://vibhrav.com/:path*',
+        permanent: true,
+      },
+    ]
+  },
   images: {
     unoptimized: true,
   },
