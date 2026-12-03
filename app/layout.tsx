@@ -34,7 +34,7 @@ const jetbrainsMono = localFont({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://vibhrav.com"),
-  title: { default: "Vibhrav Jha — Software engineer", template: "%s · Vibhrav Jha" },
+  title: { default: "Vibhrav Jha", template: "%s · Vibhrav Jha" },
   description: "Vibhrav Jha is a software engineer studying Computer Sciences, Data Science and Economics at UW–Madison. Selected projects, experience and leadership across AI, web and systems.",
   icons: {
     icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
