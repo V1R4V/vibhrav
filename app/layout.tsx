@@ -34,7 +34,7 @@ const jetbrainsMono = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL("https://vibhrav.com"),
   title: { default: "Vibhrav Jha — Software engineer", template: "%s · Vibhrav Jha" },
-  description: "Software engineering across AI, web and systems. Selected projects, experience and leadership by Vibhrav Jha.",
+  description: "Vibhrav Jha is a software engineer studying Computer Sciences, Data Science and Economics at UW–Madison. Selected projects, experience and leadership across AI, web and systems.",
   icons: {
     icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
     shortcut: [{ url: "/favicon.svg", type: "image/svg+xml" }],
@@ -44,7 +44,34 @@ export const metadata: Metadata = {
     title: profile.name,
     description: "Engineering across AI, web and systems. Work, decisions and leadership.",
     type: "website",
+    url: "https://vibhrav.com",
+    siteName: profile.name,
   },
+}
+
+// Tells search engines this site is the person Vibhrav Jha and links the profiles that are also him.
+const identity = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://vibhrav.com/#person",
+      name: profile.name,
+      givenName: "Vibhrav",
+      familyName: "Jha",
+      url: "https://vibhrav.com",
+      jobTitle: "Software Engineer",
+      affiliation: { "@type": "CollegeOrUniversity", name: "University of Wisconsin–Madison" },
+      sameAs: [profile.linkedin, profile.github],
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://vibhrav.com/#website",
+      url: "https://vibhrav.com",
+      name: profile.name,
+      publisher: { "@id": "https://vibhrav.com/#person" },
+    },
+  ],
 }
 
 export default function RootLayout({
@@ -57,6 +84,10 @@ export default function RootLayout({
       <body
         className={`${spaceGrotesk.variable} ${newsreader.variable} ${jetbrainsMono.variable} bg-paper text-ink antialiased`}
       >
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(identity).replace(/</g, "\\u003c") }}
+        />
         {children}
         <SpeedInsights />
       </body>
