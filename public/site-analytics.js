@@ -28,8 +28,11 @@
 
   window.dataLayer = window.dataLayer || [];
   window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+  // The Google tag sends its own page_view with the raw URL (query string included) on load, and the
+  // config option alone does not stop it; this global `set`, queued before anything else, does.
+  // Page views are sent below with a cleaned URL instead.
+  gtag('set', { send_page_view: false });
   gtag('js', new Date());
-  // Page views are sent below with a cleaned URL; the stream's history-based page views are off in GA.
   gtag('config', GA, { send_page_view: false });
 
   var last = '';
