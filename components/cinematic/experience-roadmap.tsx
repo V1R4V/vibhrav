@@ -82,7 +82,7 @@ export function ExperienceRoadmap() {
                 {experience.metrics && <ul className="experience-roadmap-metrics" aria-label={`${experience.org} scope`}>
                   {experience.metrics.slice(0, 2).map(metric => <li key={metric.label}><strong>{metric.value}</strong><span>{metric.label}</span></li>)}
                 </ul>}
-                <details className="experience-roadmap-details">
+                <details className="experience-roadmap-details" open>
                   <summary>Read {experience.bullets.length} contributions</summary>
                   <ul className="experience-bullets">{experience.bullets.map(bullet => <li key={bullet}><EvidenceText text={bullet} /></li>)}</ul>
                 </details>

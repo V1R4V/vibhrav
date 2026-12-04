@@ -26,7 +26,7 @@ export default async function FilmPage({ params }: Props) {
           <div className="film-page-heading"><h1>{film.name}</h1><p>{film.summary}</p></div>
           <FilmPlayer film={film} />
           <div className="film-page-actions"><span>{filmLength(film.duration)}</span>{film.appUrl && <a href={film.appUrl} target="_blank" rel="noopener noreferrer">Try {film.name} <ArrowUpRight size={17} aria-hidden /></a>}{film.projectHref && <Link href={film.projectHref}>Read the technical details <ArrowUpRight size={17} aria-hidden /></Link>}<a href={filmWatchUrl(film)} target="_blank" rel="noopener noreferrer">Watch on YouTube <ArrowUpRight size={17} aria-hidden /></a></div>
-          <details className="film-transcript"><summary>Read transcript</summary>{film.transcript.map((text, index) => <p key={index}>{text}</p>)}</details>
+          <details className="film-transcript" open><summary>Read transcript</summary>{film.transcript.map((text, index) => <p key={index}>{text}</p>)}</details>
         </section>
         <div className="p-wrap"><p className="film-credits">{film.slug === "nura" ? <>Music: “Nonstop” — Kevin MacLeod (<a href="https://incompetech.com" target="_blank" rel="noopener noreferrer">incompetech.com</a>), licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Voice: Kokoro-82M, Apache 2.0.</> : <>Music and sound effects: an original score built from the <a href="https://github.com/sonic-pi-net/sonic-pi/tree/main/etc/samples" target="_blank" rel="noopener noreferrer">Sonic Pi sample library</a>, CC0. Voice: Kokoro-82M, Apache 2.0.</>}</p></div>
       </main>

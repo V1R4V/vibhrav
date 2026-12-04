@@ -63,7 +63,7 @@ export function LeadershipChapter() {
           <h2 id="leadership-title" className="p-heading">{publicCopy.chapters.leadership.heading}</h2>
           <div className="p-leadership-intro"><p>{publicCopy.leadershipIntroduction}</p>
             <ul className="leadership-principle-preview">{[0, 1, 7].map(index => <li key={publicCopy.leadershipPrinciples[index].title}><strong>{publicCopy.leadershipPrinciples[index].title}.</strong> {publicCopy.leadershipPrinciples[index].body}</li>)}</ul>
-            <details className="leadership-principles"><summary>All eight leadership principles</summary><ol>{publicCopy.leadershipPrinciples.map(principle => <li key={principle.title}><strong>{principle.title}.</strong> {principle.body}</li>)}</ol></details>
+            <details className="leadership-principles" open><summary>All eight leadership principles</summary><ol>{publicCopy.leadershipPrinciples.map(principle => <li key={principle.title}><strong>{principle.title}.</strong> {principle.body}</li>)}</ol></details>
           </div>
         </header>
         <div className="leadership-layout">
