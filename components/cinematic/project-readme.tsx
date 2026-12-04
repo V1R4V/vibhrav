@@ -40,7 +40,7 @@ export function ProjectReadme({ document }: { document: Readme }) {
         <div><p className="project-section-label">From the repository</p><h2 id="project-documentation-title">Read the README.</h2></div>
         <a href={document.sourceUrl} target="_blank" rel="noopener noreferrer">View original README <ArrowUpRight size={16} aria-hidden /></a>
       </header>
-      <details className="project-readme-disclosure">
+      <details className="project-readme-disclosure" open>
         <summary><span>README</span><span>Architecture, setup and usage <ChevronDown size={18} aria-hidden /></span></summary>
         <div id="project-readme" className="project-readme-content" role="region" aria-label="Repository README">
           {document.images ? document.images.map(image => <p key={image.src}><Image src={image.src} alt={image.alt} width={1200} height={750} unoptimized className="readme-image" /></p>) : <Markdown remarkPlugins={[remarkGfm]} skipHtml components={components} urlTransform={(value, key) => {
